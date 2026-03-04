@@ -1,0 +1,477 @@
+lord-of-wraps
+│
+├ app
+│ ├ page.js
+│ ├ menu/page.js
+│ ├ deals/page.js
+│ ├ cart/page.js
+│ ├ checkout/page.js
+│
+├ components
+│ ├ Navbar.js
+│ ├ Hero.js
+│ ├ CategorySlider.js
+│ ├ ProductCard.js
+│ ├ CartDrawer.js
+│ ├ Footer.js
+│
+├ context
+│ └ CartContext.js
+│
+├ data
+│ └ menu.jslord-of-wraps
+│
+├ app
+│ ├ page.js
+│ ├ menu/page.js
+│ ├ deals/page.js
+│ ├ cart/page.js
+│ ├ checkout/page.js
+│
+├ components
+│ ├ Navbar.js
+│ ├ Hero.js
+│ ├ CategorySlider.js
+│ ├ ProductCard.js
+│ ├ CartDrawer.js
+│ ├ Footer.js
+│
+├ context
+│ └ CartContext.js
+│
+├ data
+│ └ menu.js
+data/menu.jsdata/menu.js
+export const menu = [
+
+{
+id:1,
+name:"Chicken Shawarma",
+price:12,
+category:"Shawarma",
+image:"/shawarma.jpg"
+},
+
+{
+id:2,
+name:"Mexican Wrap",
+price:14,
+category:"Wraps",
+image:"/mexican.jpg"
+},
+
+{
+id:3,
+name:"Zinger Wrap",
+price:15,
+category:"Wraps",
+image:"/zinger.jpg"
+},
+
+{
+id:4,
+name:"Loaded Fries",
+price:10,
+category:"Sides",
+image:"/fries.jpg"
+}
+
+]export const menu = [
+
+{
+id:1,
+name:"Chicken Shawarma",
+price:12,
+category:"Shawarma",
+image:"/shawarma.jpg"
+},
+
+{
+id:2,
+name:"Mexican Wrap",
+price:14,
+category:"Wraps",
+image:"/mexican.jpg"
+},
+
+{
+id:3,
+name:"Zinger Wrap",
+price:15,
+category:"Wraps",
+image:"/zinger.jpg"
+},
+
+{
+id:4,
+name:"Loaded Fries",
+price:10,
+category:"Sides",
+image:"/fries.jpg"
+}
+
+]
+context/CartContext.jscontext/CartContext.js
+"use client"
+
+import {createContext,useState} from "react"
+
+export const CartContext=createContext()
+
+export const CartProvider=({children})=>{
+
+const [cart,setCart]=useState([])
+
+const addToCart=(item)=>{
+setCart([...cart,item])
+}
+
+const removeItem=(index)=>{
+const newCart=[...cart]
+newCart.splice(index,1)
+setCart(newCart)
+}
+
+return(
+
+<CartContext.Provider value={{cart,addToCart,removeItem}}>
+{children}
+</CartContext.Provider>
+
+)
+
+}"use client"
+
+import {createContext,useState} from "react"
+
+export const CartContext=createContext()
+
+export const CartProvider=({children})=>{
+
+const [cart,setCart]=useState([])
+
+const addToCart=(item)=>{
+setCart([...cart,item])
+}
+
+const removeItem=(index)=>{
+const newCart=[...cart]
+newCart.splice(index,1)
+setCart(newCart)
+}
+
+return(
+
+<CartContext.Provider value={{cart,addToCart,removeItem}}>
+{children}
+</CartContext.Provider>
+
+)
+
+}
+components/ProductCard.jscomponents/ProductCard.js
+"use client"
+
+import {useContext} from "react"
+import {CartContext} from "../context/CartContext"
+
+export default function ProductCard({item}){
+
+const {addToCart}=useContext(CartContext)
+
+return(
+
+<div className="bg-white shadow-lg rounded-xl p-4">
+
+<img src={item.image} className="rounded-lg"/>
+
+<h3 className="font-bold mt-2">
+{item.name}
+</h3>
+
+<p className="text-red-600">
+AED {item.price}
+</p>
+
+<button
+onClick={()=>addToCart(item)}
+className="bg-red-600 text-white px-4 py-2 rounded mt-3"
+>
+
+Add to Cart
+
+</button>
+
+</div>
+
+)
+
+}"use client"
+
+import {useContext} from "react"
+import {CartContext} from "../context/CartContext"
+
+export default function ProductCard({item}){
+
+const {addToCart}=useContext(CartContext)
+
+return(
+
+<div className="bg-white shadow-lg rounded-xl p-4">
+
+<img src={item.image} className="rounded-lg"/>
+
+<h3 className="font-bold mt-2">
+{item.name}
+</h3>
+
+<p className="text-red-600">
+AED {item.price}
+</p>
+
+<button
+onClick={()=>addToCart(item)}
+className="bg-red-600 text-white px-4 py-2 rounded mt-3"
+>
+
+Add to Cart
+
+</button>
+
+</div>
+
+)
+
+}
+app/menu/page.jsapp/menu/page.js
+import {menu} from "../../data/menu"
+import ProductCard from "../../components/ProductCard"
+
+export default function Menu(){
+
+return(
+
+<div className="p-10">
+
+<h1 className="text-4xl font-bold text-center">
+Our Menu
+</h1>
+
+<div className="grid md:grid-cols-3 gap-8 mt-10">
+
+{menu.map(item=>(
+<ProductCard key={item.id} item={item}/>
+))}
+
+</div>
+
+</div>
+
+)
+
+}import {menu} from "../../data/menu"
+import ProductCard from "../../components/ProductCard"
+
+export default function Menu(){
+
+return(
+
+<div className="p-10">
+
+<h1 className="text-4xl font-bold text-center">
+Our Menu
+</h1>
+
+<div className="grid md:grid-cols-3 gap-8 mt-10">
+
+{menu.map(item=>(
+<ProductCard key={item.id} item={item}/>
+))}
+
+</div>
+
+</div>
+
+)
+
+}
+components/CartDrawer.jscomponents/CartDrawer.js
+"use client"
+
+import {useContext} from "react"
+import {CartContext} from "../context/CartContext"
+
+export default function CartDrawer(){
+
+const {cart}=useContext(CartContext)
+
+return(
+
+<div className="fixed right-0 top-0 bg-white w-80 h-full shadow-xl p-6">
+
+<h2 className="text-xl font-bold">
+Your Cart
+</h2>
+
+{cart.map((item,index)=>(
+<div key={index} className="mt-4">
+
+{item.name} – AED {item.price}
+
+</div>
+))}
+
+</div>
+
+)
+
+}"use client"
+
+import {useContext} from "react"
+import {CartContext} from "../context/CartContext"
+
+export default function CartDrawer(){
+
+const {cart}=useContext(CartContext)
+
+return(
+
+<div className="fixed right-0 top-0 bg-white w-80 h-full shadow-xl p-6">
+
+<h2 className="text-xl font-bold">
+Your Cart
+</h2>
+
+{cart.map((item,index)=>(
+<div key={index} className="mt-4">
+
+{item.name} – AED {item.price}
+
+</div>
+))}
+
+</div>
+
+)
+
+}
+app/checkout/page.jsapp/checkout/page.js
+export default function Checkout(){
+
+return(
+
+<div className="p-10">
+
+<h1 className="text-3xl font-bold">
+Checkout
+</h1>
+
+<input placeholder="Name" className="border p-2 block mt-4"/>
+
+<input placeholder="Phone" className="border p-2 block mt-4"/>
+
+<input placeholder="Delivery Address" className="border p-2 block mt-4"/>
+
+<button className="bg-green-500 px-6 py-3 mt-6 text-white rounded">
+
+Place Order
+
+</button>
+
+</div>
+
+)
+
+}export default function Checkout(){
+
+return(
+
+<div className="p-10">
+
+<h1 className="text-3xl font-bold">
+Checkout
+</h1>
+
+<input placeholder="Name" className="border p-2 block mt-4"/>
+
+<input placeholder="Phone" className="border p-2 block mt-4"/>
+
+<input placeholder="Delivery Address" className="border p-2 block mt-4"/>
+
+<button className="bg-green-500 px-6 py-3 mt-6 text-white rounded">
+
+Place Order
+
+</button>
+
+</div>
+
+)
+
+}
+app/page.jsapp/page.js
+export default function Home(){
+
+return(
+
+<div>
+
+<section className="bg-black text-white text-center py-28">
+
+<h1 className="text-6xl font-bold">
+Lord of Wraps
+</h1>
+
+<p className="mt-4 text-lg">
+Fresh Shawarma. Bold Flavours.
+</p>
+
+<a href="/menu">
+
+<button className="bg-red-600 px-8 py-4 mt-6 rounded-xl">
+
+Order Now
+
+</button>
+
+</a>
+
+</section>
+
+</div>
+
+)
+
+}export default function Home(){
+
+return(
+
+<div>
+
+<section className="bg-black text-white text-center py-28">
+
+<h1 className="text-6xl font-bold">
+Lord of Wraps
+</h1>
+
+<p className="mt-4 text-lg">
+Fresh Shawarma. Bold Flavours.
+</p>
+
+<a href="/menu">
+
+<button className="bg-red-600 px-8 py-4 mt-6 rounded-xl">
+
+Order Now
+
+</button>
+
+</a>
+
+</section>
+
+</div>
+
+)
+
+}
